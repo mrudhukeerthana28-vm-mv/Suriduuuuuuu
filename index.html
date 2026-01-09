@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Sunny ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --pink:#ff4f9a;
+  --dark:#5b0036;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: system-ui, sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  overflow-x:hidden;
+}
+
+section{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  text-align:center;
+}
+
+.card{
+  background:#fff;
+  width:100%;
+  max-width:520px;
+  padding:26px 22px;
+  border-radius:26px;
+  box-shadow:0 25px 45px rgba(0,0,0,.2);
+}
+
+h1{
+  font-size:clamp(2rem,6vw,2.6rem);
+  color:var(--dark);
+  margin-bottom:14px;
+}
+
+h2{
+  font-size:1.6rem;
+  margin-bottom:12px;
+}
+
+p{
+  font-size:1.05rem;
+  line-height:1.6;
+  margin-bottom:18px;
+}
+
+.btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:30px;
+  font-size:1.1rem;
+  cursor:pointer;
+  margin-top:12px;
+}
+
+.btn-yes{
+  background:var(--pink);
+  color:white;
+}
+
+.btn-no{
+  background:#eee;
+}
+
+.hidden{display:none;}
+
+.grid{
+  display:grid;
+  gap:14px;
+}
+
+.box{
+  background:#fff;
+  padding:14px;
+  border-radius:16px;
+  box-shadow:0 8px 18px rgba(0,0,0,.12);
+}
+
+/* Love meter */
+.meter{
+  width:100%;
+  background:#eee;
+  border-radius:20px;
+  overflow:hidden;
+  height:18px;
+  margin:15px 0;
+}
+
+.fill{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#ff4f9a,#ffd1dc);
+  transition:width 2s ease;
+}
+
+/* Gift box */
+.gift{
+  font-size:90px;
+  animation:bounce 1.2s infinite;
+  cursor:pointer;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+/* Floating */
+.float{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  animation:floatUp 6s linear forwards;
+  z-index:9999;
+}
+
+@keyframes floatUp{
+  to{transform:translateY(-110vh);opacity:0;}
+}
+
+.confetti{
+  position:fixed;
+  top:-10px;
+  width:8px;
+  height:8px;
+  animation:fall 3.5s linear forwards;
+  z-index:9999;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section id="s1">
+  <div class="card">
+    <h1>India 🇮🇳 ➝ Australia 🇦🇺</h1>
+    <p>Distance tried hard…<br>Love won harder ❤️</p>
+    <button class="btn btn-yes" onclick="go('s2')">Follow the Love 💖</button>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="s2" class="hidden">
+  <div class="card">
+    <h1>Happy 30th Birthday Sunny 🎂</h1>
+    <p id="type"></p>
+    <button class="btn btn-yes" onclick="go('s3')">Tell me more 😌</button>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="s3" class="hidden">
+  <div class="card">
+    <h2>Why You’re My Favorite 🌞</h2>
+    <div class="grid">
+      <div class="box">💼 Hardworking</div>
+      <div class="box">🧠 Smart & Intelligent</div>
+      <div class="box">😂 Meme Lover</div>
+      <div class="box">🎁 Buys me everything</div>
+      <div class="box">😏 30 but my baby</div>
+      <div class="box">❤️ Reddy fellow</div>
+    </div>
+    <button class="btn btn-yes" onclick="go('s4')">Next 💕</button>
+  </div>
+</section>
+
+<!-- LOVE METER -->
+<section id="s4" class="hidden">
+  <div class="card">
+    <h2>Love Meter 💖</h2>
+    <p>Checking my love level…</p>
+    <div class="meter"><div class="fill" id="fill"></div></div>
+    <button class="btn btn-yes" onclick="fillLove()">Check 😌</button>
+  </div>
+</section>
+
+<!-- MEME QUESTION -->
+<section id="meme" class="hidden">
+  <div class="card">
+    <h2>Important Question 😏</h2>
+    <p>Do you love me more than memes?</p>
+    <button class="btn btn-yes" onclick="go('gift')">YES 😍</button>
+    <button class="btn btn-no" onclick="tease()">NO 🙄</button>
+    <p id="tease" class="hidden">Nice joke 😜 Try again</p>
+  </div>
+</section>
+
+<!-- GIFT BOX -->
+<section id="gift" class="hidden">
+  <div class="card">
+    <h2>Your Birthday Gift 🎁</h2>
+    <p>Tap the box to open 👇</p>
+    <div class="gift" onclick="openGift()">🎁</div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section id="final" class="hidden">
+  <div class="card">
+    <h1>🎉 SURPRISEEEE 🎉</h1>
+    <p>
+      Your real gift is…<br><br>
+      <b>ME 😌❤️</b><br><br>
+      My love, my care, my time,<br>
+      my patience, my madness,<br>
+      and a promise to stand by you<br>
+      in every success & struggle 🤍
+    </p>
+    <h2>Happy 30th Birthday Sunny 🥹🎂</h2>
+    <p>Miss you endlessly ❤️</p>
+  </div>
+</section>
+
+<script>
+const text="My love, my care, my time… and a promise to stand by you always 🤍";
+let i=0;
+function type(){
+  if(i<text.length){
+    document.getElementById("type").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(type,50);
+  }
+}
+type();
+
+function go(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  hearts(); confetti();
+}
+
+function fillLove(){
+  document.getElementById("fill").style.width="100%";
+  setTimeout(()=>go('meme'),2000);
+}
+
+function tease(){
+  document.getElementById("tease").classList.remove("hidden");
+  hearts();
+}
+
+function openGift(){
+  hearts(); confetti();
+  setTimeout(()=>go('final'),1200);
+}
+
+/* Effects */
+function hearts(){
+  const icons=["❤️","💖","🌸","💐","💘"];
+  for(let i=0;i<12;i++){
+    let e=document.createElement("div");
+    e.className="float";
+    e.textContent=icons[Math.floor(Math.random()*icons.length)];
+    e.style.left=Math.random()*100+"vw";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),7000);
+  }
+}
+
+function confetti(){
+  for(let i=0;i<20;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=["#ff4f9a","#ffd700","#00e5ff","#7c4dff"][Math.floor(Math.random()*4)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+</script>
+
+</body>
+</html>
